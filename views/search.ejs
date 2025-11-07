@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> <%=shopName%> </title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+
+  <!---- Navigation bar -->
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/search">Search</a> |
+    <a href="/register">Register</a>
+  </nav>
+
+  <!-- Body content: Search page: Search drinks by name and category -->
+  <body>
+    <h1>Search drinks</h1>
+    <p>What drinks are we looking for today?</p>
+  </body>
+
+      <form action="/search_result" method="GET">
+        <label for="search_box">Name:</label>
+      <input id="search_box" type="text" name="search_text">
+
+      <label for="productCategories">Category:</label>
+      <select id="productCategories" name="productCategories">
+        <% for(let i = 0; i < productCategories.length; i++) { %>
+          <option value="<%= productCategories[i] %>"><%= productCategories[i] %></option>
+        <% } %>
+      </select>
+      <input type="submit" value="OK" >
+    </form>
+     
+</html>
