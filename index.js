@@ -4,18 +4,16 @@ var ejs = require('ejs')
 
 // Create the express application object
 const app = express()
-
-// Define the port to run on
 const port = 8000
 
 // Tell Express that we want to use EJS as the templating engine
 app.set('view engine', 'ejs');
 
-//adding a static folder
-app.use((path.join(__dirname, 'public')));
-
 // Set up the body parser 
 app.use(express.urlencoded({ extended: true })); 
+
+// Set up public folder (for css and static js)
+app.use(express.static('public'));
 
 // Load the route handlers
 const mainRoutes = require("./routes/main");  
