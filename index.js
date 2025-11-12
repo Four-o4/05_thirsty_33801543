@@ -12,7 +12,7 @@ const port = 8000
 app.set('view engine', 'ejs');
 
 //adding a static folder
-app.use(express.static('usr453'));
+app.use((path.join(__dirname, 'public')));
 
 // Set up the body parser 
 app.use(express.urlencoded({ extended: true })); 
